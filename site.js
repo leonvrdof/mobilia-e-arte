@@ -23,7 +23,7 @@
   // ---- Avaliações reais do Google: textos fixos, copiados do perfil (não atualizam sozinhos) ----
   var cores = ['#2F4A66','#8A5A2B','#3D6B57','#6B4A7A','#9A4B3D','#2F5E73'];
   var revs = [
-    ['Leticia Duarte','9 avaliações','5 meses atrás','Fez todos os móveis da minha casa, ótimo atendimento e qualidade.'],
+    ['Leticia Duarte','9 avaliações','6 meses atrás','Fez todos os móveis da minha casa, ótimo atendimento e qualidade.'],
     ['Letícia Di Beo','6 avaliações','1 ano atrás','O melhor marceneiro da região! Indico de olhos fechados!'],
     ['V A','Local Guide, 52 avaliações','1 ano atrás','Trabalho bom, honesto e bem feito.'],
     ['Sônia Rosalino','Local Guide, 35 avaliações','6 anos atrás','Melhor preço que achei na região, serviço executado dentro do prazo estipulado pela empresa, acabamento excelente eu recomendo.'],
