@@ -198,7 +198,7 @@ nav.main a[aria-current="page"]{background:var(--azul-claro);color:var(--azul-es
 
 .reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:1024px){.reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.reviews{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;gap:16px;padding-bottom:12px;margin:0 -24px;padding-left:24px;padding-right:24px}.reviews .rev{flex:0 0 84%;scroll-snap-align:start}}
+@media (max-width:600px){.reviews{grid-template-columns:1fr}}
 .rev{margin:0;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
 .rev header{display:flex;align-items:center;gap:12px}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-family:var(--titulo);flex-shrink:0}
@@ -415,3 +415,22 @@ footer.site a:hover{color:#fff;text-decoration:underline}
 .amb-card-txt span{color:var(--cinza);line-height:1.5}
 .chips-nav a[aria-current="page"]{background:var(--azul);border-color:var(--azul);color:#fff}
 .amb-unico{border-bottom:0}
+
+/* ---------- design critique (dez/2026) ---------- */
+/* topo da página inicial: título e botão principal cabem na primeira tela de notebook (1366×768) */
+@media (min-width:1025px){
+  .hero{padding-top:40px}
+  .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
+  .hero-txt{gap:20px;align-self:center}
+  .reforma-hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .reforma-hero h1{font-size:clamp(2.4rem,3.8vw,3.6rem)}
+  .hero h1{font-size:clamp(2.4rem,3.6vw,3.4rem)}
+}
+.topbar .tb-txt,.topbar .tb-txt span{display:inline}
+@media (max-width:768px){.topbar .tb-txt .tb-hide{display:none}}
+/* perguntas frequentes (estrutura pronta, ainda comentada na página de reforma) */
+.faq{display:flex;flex-direction:column;gap:12px;max-width:52rem}
+.faq details{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:0 20px}
+.faq summary{min-height:56px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.faq details p{margin:0 0 20px;color:var(--cinza)}
+.sec-cola{padding-top:0}
