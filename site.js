@@ -1,42 +1,6 @@
 (function(){
-  function porId(id){ return document.getElementById(id) || document.createElement('div'); }
   var STAR = function(s){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="#F2B705"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';};
   document.querySelectorAll('[data-stars]').forEach(function(el){ var s=el.getAttribute('data-stars'); el.innerHTML = STAR(s)+STAR(s)+STAR(s)+STAR(s)+STAR(s); });
-
-  // ---- Instagram: fotos fixas, escolhidas do perfil (não atualizam sozinhas) ----
-  var posts = [
-    ['sala-painel-ripado','Sala com painel ripado e rack amadeirado'],
-    ['cozinha-azul-corredor','Cozinha azul com torre amadeirada'],
-    ['cozinha-branca-freijo','Cozinha americana branca com madeira'],
-    ['banheiro-gabinete','Gabinete de banheiro com gavetas'],
-    ['cozinha-clara','Cozinha clara com nicho amadeirado'],
-    ['guarda-roupa-branco','Guarda-roupa branco de parede inteira'],
-    ['cozinha-freijo-bancada','Cozinha com aéreos amadeirados e bancada'],
-    ['cozinha-azul','Cozinha com armários azuis e bancada preta']
-  ];
-  var igIcon = '<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>';
-  var igEl = porId('insta'), igMax = +igEl.getAttribute('data-max') || posts.length;
-  igEl.innerHTML = posts.slice(0, igMax).map(function(p){
-    return '<li><a href="https://www.instagram.com/mobiliaearte.moveis/" aria-label="'+p[1]+', ver no Instagram"><img src="/img/'+p[0]+'.webp" alt="" loading="lazy" width="800" height="797"><span class="ov">'+igIcon+'</span></a></li>';
-  }).join('');
-
-  // ---- Avaliações reais do Google: textos fixos, copiados do perfil (não atualizam sozinhos) ----
-  var cores = ['#2F4A66','#8A5A2B','#3D6B57','#6B4A7A','#9A4B3D','#2F5E73'];
-  var revs = [
-    ['Leticia Duarte','9 avaliações','6 meses atrás','Fez todos os móveis da minha casa, ótimo atendimento e qualidade.'],
-    ['Letícia Di Beo','6 avaliações','1 ano atrás','O melhor marceneiro da região! Indico de olhos fechados!'],
-    ['V A','Local Guide, 52 avaliações','1 ano atrás','Trabalho bom, honesto e bem feito.'],
-    ['Sônia Rosalino','Local Guide, 35 avaliações','6 anos atrás','Melhor preço que achei na região, serviço executado dentro do prazo estipulado pela empresa, acabamento excelente eu recomendo.'],
-    ['Vitoria Jenner','Local Guide, 13 avaliações','7 anos atrás','Gostei muito do serviço, achei que o material é de qualidade e o principal, o acabamento ficou ótimo! Achei o preço muito bom pelo que me entregaram.'],
-    ['Patrícia Queiroz','Local Guide, 43 avaliações','7 anos atrás','Ótimo serviço e o preço é condizente com o que entregam!']
-  ];
-  var revEl = porId('reviews'), revMax = +revEl.getAttribute('data-max') || revs.length;
-  revEl.innerHTML = revs.slice(0, revMax).map(function(r,i){
-    var ini = r[0].split(' ').map(function(w){return w[0];}).slice(0,2).join('');
-    return '<figure class="rev"><header><span class="av" aria-hidden="true" style="background:'+cores[i%cores.length]+'">'+ini+'</span><div><strong>'+r[0]+'</strong><span>'+r[1]+'</span></div></header>'+
-      '<span class="stars" role="img" aria-label="5 de 5 estrelas">'+STAR(16)+STAR(16)+STAR(16)+STAR(16)+STAR(16)+'</span>'+
-      '<blockquote>“'+r[3]+'”</blockquote><div class="meta"><span>'+r[2]+'</span><span>no Google</span></div></figure>';
-  }).join('');
 
   // ---- Carrossel do topo ----
   (function(){
@@ -142,8 +106,14 @@
   // ---- Botão flutuante do WhatsApp: aparece depois do topo (o cabeçalho já tem o botão) ----
   (function(){
     var fab = document.querySelector('.zap-flutuante'); if (!fab) return;
-    function atualiza(){ fab.classList.toggle('escondido', window.scrollY < 400); }
-    atualiza(); window.addEventListener('scroll', atualiza, {passive:true}); 
+    var visiveis = new Set();
+    function atualiza(){ fab.classList.toggle('escondido', window.scrollY < 400 || visiveis.size > 0); }
+    // some quando já há um botão de orçamento na tela
+    if (window.IntersectionObserver){
+      var obs = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); }); atualiza(); });
+      document.querySelectorAll('main .btn-zap, main .cta-botao').forEach(function(b){ obs.observe(b); });
+    }
+    atualiza(); window.addEventListener('scroll', atualiza, {passive:true});
   })();
 
   // ---- Menu no celular ----
@@ -154,6 +124,7 @@
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   });
+  document.addEventListener('click', function(e){ if (menu.classList.contains('open') && !menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && menu.classList.contains('open')){ closeMenu(); menuBtn.focus(); } });
 
   // ---- Páginas: marca no menu a página atual e leva links antigos (#reforma) para o endereço novo ----
