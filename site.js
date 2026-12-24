@@ -116,6 +116,25 @@
     atualiza(); window.addEventListener('scroll', atualiza, {passive:true});
   })();
 
+  // ---- Tema claro/escuro: segue o aparelho até a pessoa escolher no botão ----
+  (function(){
+    var raiz = document.documentElement, b = document.querySelector('.tema-btn'); if (!b) return;
+    function salvo(){ try { return localStorage.getItem('tema'); } catch(e){ return null; } }
+    function aplica(t){
+      raiz.setAttribute('data-tema', t);
+      var txt = t === 'escuro' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro';
+      b.setAttribute('aria-label', txt); b.title = txt;
+    }
+    aplica(raiz.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro');
+    b.addEventListener('click', function(){
+      var t = raiz.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
+      aplica(t); try { localStorage.setItem('tema', t); } catch(e){}
+    });
+    var mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+    if (mq && mq.addEventListener) mq.addEventListener('change', function(e){ if (!salvo()) aplica(e.matches ? 'escuro' : 'claro'); });
+    window.addEventListener('storage', function(e){ if (e.key === 'tema' && e.newValue) aplica(e.newValue === 'escuro' ? 'escuro' : 'claro'); });
+  })();
+
   // ---- Menu no celular ----
   var menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
   function closeMenu(){ menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.setAttribute('aria-label','Abrir menu'); }
