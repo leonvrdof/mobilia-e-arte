@@ -135,6 +135,46 @@
     window.addEventListener('storage', function(e){ if (e.key === 'tema' && e.newValue) aplica(e.newValue === 'escuro' ? 'escuro' : 'claro'); });
   })();
 
+  // ---- Avaliações: deslizam com o dedo (nativo), arrastando o mouse, pelas setas ou pelo teclado ----
+  document.querySelectorAll('[data-desliza]').forEach(function(root){
+    var faixa = root.querySelector('.rev-faixa'), ctrl = root.querySelector('.rev-ctrl'), pos = root.querySelector('.rev-pos');
+    var cards = [].slice.call(faixa.children), btns = [].slice.call(ctrl.querySelectorAll('button'));
+    var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ini = null, volta = null;
+    function fim(){ return faixa.scrollWidth - faixa.clientWidth; }
+    function x(k){ return Math.min(cards[k].offsetLeft - cards[0].offsetLeft, fim()); }
+    function atual(){ var m = 0; cards.forEach(function(c,k){ if (Math.abs(x(k) - faixa.scrollLeft) < Math.abs(x(m) - faixa.scrollLeft)) m = k; }); return m; }
+    function vai(k){ faixa.scrollTo({left: x(Math.max(0, Math.min(cards.length - 1, k))), behavior: calmo ? 'auto' : 'smooth'}); }
+    function inteiros(){ return Math.max(1, Math.floor((faixa.clientWidth + 16) / (cards[0].offsetWidth + 16))); }
+    function estado(){
+      var q = inteiros(), noFim = faixa.scrollLeft >= fim() - 2, a = noFim ? cards.length - q : atual(), b = Math.min(cards.length, a + q);
+      ctrl.hidden = fim() <= 2;
+      var txt = q === 1 ? (a + 1) + ' de ' + cards.length : (a + 1) + ' a ' + b + ' de ' + cards.length;
+      if (pos.textContent !== txt) pos.textContent = txt;
+      btns[0].setAttribute('aria-disabled', String(faixa.scrollLeft <= 2));
+      btns[1].setAttribute('aria-disabled', String(noFim));
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ if (b.getAttribute('aria-disabled') !== 'true') vai(atual() + b.getAttribute('data-dir') * inteiros()); }); });
+    var espera = null;
+    faixa.addEventListener('scroll', function(){ clearTimeout(espera); espera = setTimeout(estado, 90); }, {passive:true});
+    // mouse: segurar e puxar
+    faixa.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse' || e.button) return; ini = {x:e.clientX, s:faixa.scrollLeft, k:atual(), ok:false}; clearTimeout(volta); });
+    window.addEventListener('pointermove', function(e){
+      if (!ini) return;
+      if (!ini.ok){ if (Math.abs(e.clientX - ini.x) < 6) return; ini.ok = true; faixa.classList.add('puxando'); }
+      faixa.scrollLeft = ini.s - (e.clientX - ini.x);
+    });
+    function solta(){
+      if (!ini) return; var i = ini; ini = null; if (!i.ok) return;
+      var dx = faixa.scrollLeft - i.s, k = atual();
+      if (k === i.k && Math.abs(dx) > 40) k += dx > 0 ? 1 : -1;
+      vai(k); volta = setTimeout(function(){ faixa.classList.remove('puxando'); }, calmo ? 0 : 600);
+    }
+    window.addEventListener('pointerup', solta); window.addEventListener('pointercancel', solta);
+    if (window.ResizeObserver) new ResizeObserver(estado).observe(faixa); else window.addEventListener('resize', estado);
+    ctrl.hidden = false; estado();
+  });
+
   // ---- Menu no celular ----
   var menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
   function closeMenu(){ menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.setAttribute('aria-label','Abrir menu'); }
