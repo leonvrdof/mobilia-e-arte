@@ -573,3 +573,31 @@ footer.site a:hover{color:#fff;text-decoration:underline}
   .foot-top > div:first-child p{max-width:38em!important}
   .foot-top .sociais{margin-top:0}
 }
+
+/* ---------- perguntas frequentes: setinha que vira ao abrir ---------- */
+.faq summary{justify-content:space-between;gap:16px;list-style:none;margin:0 -20px;padding:12px 20px;border-radius:13px}
+.faq summary:focus-visible{outline-offset:-3px;border-radius:13px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex-shrink:0;width:10px;height:10px;margin:-5px 4px 0 0;border:solid var(--primaria);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform var(--dur-media) var(--entrar)}
+.faq details[open] summary::after{margin-top:5px;transform:rotate(225deg)}
+@media (hover:hover){.faq details:hover{border-color:var(--primaria)}}
+
+/* ---------- textos que se ajustam ao tamanho da tela ---------- */
+/* evita uma palavra sozinha na última linha */
+p,li,summary,blockquote,figcaption{text-wrap:pretty}
+.btn,.topbar,.rev header span,.fatos strong,.fatos span,.cta-lista strong,.serv strong,.nota .small,.c-card p,.car-leg{text-wrap:balance}
+@media (max-width:600px){
+  /* a ponta do próximo cartão, o contador e as setas já mostram que desliza */
+  .rev-dica{display:none}
+  .rev-pos{margin-right:auto}
+}
+@media (max-width:430px){
+  .so-largo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .selo{gap:6px;padding-right:12px;font-size:.9375rem}
+  .selo .stars{gap:1px}
+  .nota{padding:16px}
+  .btn{padding-left:16px;padding-right:16px}
+  .cta-final{padding:32px 16px}
+  .cta-lista{padding:4px 12px}
+  .cta-lista li{gap:12px}
+}
