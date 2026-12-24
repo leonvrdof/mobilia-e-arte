@@ -431,6 +431,6 @@ footer.site a:hover{color:#fff;text-decoration:underline}
 /* perguntas frequentes (estrutura pronta, ainda comentada na página de reforma) */
 .faq{display:flex;flex-direction:column;gap:12px;max-width:52rem}
 .faq details{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:0 20px}
-.faq summary{min-height:56px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.faq summary{min-height:56px;padding:12px 0;display:flex;align-items:center;font-weight:600;cursor:pointer}
 .faq details p{margin:0 0 20px;color:var(--cinza)}
 .sec-cola{padding-top:0}
