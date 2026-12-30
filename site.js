@@ -5,44 +5,23 @@
   // ---- Carrossel do topo ----
   (function(){
     var root = document.getElementById('carrossel'); if(!root) return;
-    var TEMPO = 6000;
     var slides = [].slice.call(root.querySelectorAll('.slide'));
     var ind = root.querySelector('.car-ind'), dots = [].slice.call(ind.querySelectorAll('button'));
-    var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var i = 0, tocando = !reduz, segurando = false, timer = null, inicio = 0, resta = TEMPO;
-    var btnP = root.querySelector('[data-car="pausa"]'), ic = document.getElementById('car-ic');
-    var PAUSE = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>', PLAY = '<path d="M8 5l11 7-11 7z"/>';
-    function para(){ if (timer){ clearTimeout(timer); timer = null; resta = Math.max(0, resta - (Date.now() - inicio)); } }
-    function roda(){ if (timer || !tocando || segurando) return; inicio = Date.now(); timer = setTimeout(function(){ timer = null; show(i+1); }, resta); }
+    var i = 0;
     function show(n){
-      if (timer){ clearTimeout(timer); timer = null; }
-      i = (n + slides.length) % slides.length; resta = TEMPO;
+      i = (n + slides.length) % slides.length;
       slides.forEach(function(sl,k){ sl.classList.toggle('ativo', k===i); sl.setAttribute('aria-hidden', k===i ? 'false' : 'true'); });
-      dots.forEach(function(d,k){ d.classList.remove('ativo'); d.classList.toggle('visto', k<i); d.setAttribute('aria-current', k===i ? 'true' : 'false'); });
-      void dots[i].offsetWidth; dots[i].classList.add('ativo');
+      dots.forEach(function(d,k){ d.setAttribute('aria-current', k===i ? 'true' : 'false'); });
       document.getElementById('car-leg').textContent = slides[i].getAttribute('data-leg');
-      roda();
     }
-    function estado(){
-      ind.classList.toggle('parado', !tocando);
-      ind.classList.toggle('pausado', tocando && segurando);
-      ic.innerHTML = tocando ? PAUSE : PLAY;
-      btnP.setAttribute('aria-label', tocando ? 'Pausar fotos' : 'Continuar passando as fotos');
-    }
-    function segura(v){ segurando = v; estado(); if (v) para(); else roda(); }
     dots.forEach(function(d,k){ d.addEventListener('click', function(){ show(k); }); });
     root.querySelector('[data-car="ant"]').addEventListener('click', function(){ show(i-1); });
     root.querySelector('[data-car="prox"]').addEventListener('click', function(){ show(i+1); });
-    btnP.addEventListener('click', function(){ tocando = !tocando; estado(); if (tocando) show(i); else para(); });
     var foto = root.querySelector('.carrossel');
-    foto.addEventListener('mouseenter', function(){ segura(true); });
-    foto.addEventListener('mouseleave', function(){ segura(false); });
-    root.addEventListener('focusin', function(){ segura(true); });
-    root.addEventListener('focusout', function(e){ if (!root.contains(e.relatedTarget)) segura(false); });
     var sx = null;
     foto.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
     foto.addEventListener('touchend', function(e){ if (sx===null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(i + (dx<0 ? 1 : -1)); sx = null; });
-    estado(); show(0);
+    show(0);
   })();
 
   // ---- Antes e depois ----

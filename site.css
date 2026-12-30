@@ -145,18 +145,13 @@ nav.main a[aria-current="page"]{background:var(--primaria-suave);color:var(--pri
 .car-barra{margin-top:16px;display:flex;flex-direction:column;gap:8px}
 .car-ind{display:flex;gap:8px}
 .car-ind button{flex:1;height:32px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
-.car-ind button i{display:block;width:100%;height:3px;border-radius:3px;background:var(--borda-controle);overflow:hidden;position:relative}
-.car-ind button i::after{content:"";position:absolute;inset:0;background:var(--primaria);transform:scaleX(0);transform-origin:left}
-.car-ind button.visto i::after{transform:scaleX(1)}
-.car-ind button.ativo i::after{animation:enche 6s linear forwards}
+.car-ind button i{display:block;width:100%;height:3px;border-radius:3px;background:var(--borda-controle)}
+.car-ind button[aria-current="true"] i{background:var(--primaria)}
 .car-ind button:focus-visible{outline-offset:-2px}
-.car-ind.parado button.ativo i::after{animation:none;transform:scaleX(1)}
-.car-ind.pausado button.ativo i::after{animation-play-state:paused}
 .car-ind button:hover i,.car-ind button[aria-current="true"] i{height:6px}
 @media (pointer:coarse){.car-ind button{height:44px}}
 @media (max-width:899px){.carrossel{aspect-ratio:16/11}}
 @media (max-width:600px){.carrossel{aspect-ratio:4/3.6}}
-@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .car-info{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .car-leg{font-size:1rem;color:var(--cinza);margin:0}
 .car-btns{display:flex;gap:var(--e2);flex-shrink:0}
@@ -316,18 +311,19 @@ nav.main a[aria-current="page"]{background:var(--primaria-suave);color:var(--pri
 .comp-btn[aria-pressed="true"]{background:var(--primaria-suave);border-color:var(--primaria);color:var(--primaria-hover)}
 @media (max-width:600px){.comp-rot{font-size:1rem}}
 /* ---------- CTA final ---------- */
-.cta-final{background:var(--azul);color:#fff;border-radius:24px;padding:56px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"texto lista" "botao lista";column-gap:48px;row-gap:24px;align-items:start;position:relative;overflow:hidden}
+.cta-final{background:var(--azul);color:#fff;border-radius:24px;padding:48px 56px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"texto lista" "botao lista";column-gap:48px;row-gap:24px;align-items:start;position:relative;overflow:hidden}
 .cta-final h2{color:#fff}
 .cta-final p{color:#D6E0EA}
 .cta-texto{grid-area:texto;align-self:end}
 .cta-botao{grid-area:botao;justify-self:start;align-self:start}
-.cta-lista{grid-area:lista;align-self:center;list-style:none;margin:0;padding:8px 24px;border-radius:var(--raio-g);background:#ffffff12;border:1px solid #ffffff24}
+.cta-lista{grid-area:lista;align-self:center;list-style:none;margin:0;padding:0}
 .cta-lista li{display:flex;gap:16px;align-items:flex-start;padding:16px 0}
+.cta-lista li:first-child{padding-top:0}.cta-lista li:last-child{padding-bottom:0}
 .cta-lista li+li{border-top:1px solid #ffffff24}
-.cta-lista .ic{width:48px;height:48px;border-radius:var(--raio-m);background:var(--azul-esc);color:var(--trena);display:grid;place-items:center;flex-shrink:0}
+.cta-lista .ic{width:24px;height:24px;color:var(--trena);display:grid;place-items:center;flex-shrink:0}
 .cta-lista strong{display:block;color:#fff;font-family:var(--titulo);font-size:1.125rem;font-weight:600;line-height:1.3}
 .cta-lista span{display:block;margin-top:4px;color:#D6E0EA;font-size:1rem;line-height:1.45}
-@media (max-width:768px){.cta-final{grid-template-columns:1fr;grid-template-areas:"texto" "lista" "botao";padding:36px 24px;row-gap:24px}.cta-lista{padding:4px 16px}.cta-lista .ic{width:44px;height:44px}.cta-botao{justify-self:stretch}}
+@media (max-width:768px){.cta-final{grid-template-columns:1fr;grid-template-areas:"texto" "lista" "botao";padding:36px 24px;row-gap:24px}.cta-botao{justify-self:stretch}}
 
 /* ---------- páginas internas ---------- */
 .page-hero{padding:56px 0 72px;background:var(--nevoa);border-bottom:1px solid var(--linha)}
@@ -597,7 +593,6 @@ p,li,summary,blockquote,figcaption{text-wrap:pretty}
   .nota{padding:16px}
   .btn{padding-left:16px;padding-right:16px}
   .cta-final{padding:32px 16px}
-  .cta-lista{padding:4px 12px}
   .cta-lista li{gap:12px}
 }
 
