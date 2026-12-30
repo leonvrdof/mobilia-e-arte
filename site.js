@@ -98,7 +98,7 @@
     });
     function fim(){ ini = null; }
     area.addEventListener('pointerup', fim); area.addEventListener('pointercancel', fim);
-    exemplo('cozinha');
+    exemplo(fig.getAttribute('data-inicial') || 'cozinha');
     if (window.ResizeObserver) new ResizeObserver(function(){ etiquetas(+r.value); }).observe(area);
     else window.addEventListener('resize', function(){ etiquetas(+r.value); });
   });
