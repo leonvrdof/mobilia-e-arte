@@ -626,3 +626,14 @@ p,li,summary,blockquote,figcaption{text-wrap:pretty}
   .antes-depois > .comparar{grid-column:2;grid-row:1/3}
   .antes-depois > .cta-linha{grid-column:1;grid-row:2;align-self:start}
 }
+
+/* ---------- versão enxuta ---------- */
+.fatos-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:899px){.fatos-3{grid-template-columns:1fr;gap:20px}}
+.sec-fatos{padding:48px 0}
+.sec-fatos .fatos{margin:0;padding:0;border:0}
+.visite-info{gap:12px;padding-top:24px;border-top:1px solid var(--linha)}
+.visite-info p{margin:0}
+.visite-info .btn{align-self:flex-start;margin-top:8px}
+.sobre > .mapa{align-self:stretch}
+@media (max-width:600px){.visite-info .btn{align-self:stretch}.sobre > .mapa{min-height:280px}}
