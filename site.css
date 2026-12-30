@@ -193,13 +193,15 @@ nav.main a[aria-current="page"]{background:var(--primaria-suave);color:var(--pri
 @media (max-width:600px){.mosaico{grid-auto-rows:160px}}
 
 /* ---------- instagram ---------- */
-.insta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.insta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px}
 @media (max-width:600px){.insta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .insta li{display:block}
-.insta a{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--nevoa)}
+.insta a{display:block;color:var(--texto);text-decoration:none;border-radius:10px}
+.insta .foto{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--nevoa)}
 .insta img{width:100%;height:100%;object-fit:cover}
-.insta a .ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,28,38,.62);opacity:0;transition:opacity var(--dur-media);color:#fff}
-.insta a:hover .ov,.insta a:focus-visible .ov{opacity:1}
+.insta .amplia{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(20,28,38,.78);color:#fff}
+.foto-leg{display:block;padding:8px 2px 0;font-size:1rem;line-height:1.4}
+@media (hover:hover){.insta a:hover .foto-leg{text-decoration:underline;text-underline-offset:3px}}
 .ig-perfil{display:flex;align-items:center;gap:16px}
 .ig-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ig-handle{font-weight:700;font-size:1.125rem;color:var(--texto);text-decoration:none;overflow-wrap:anywhere;align-self:flex-start;padding:2px 0}
@@ -689,3 +691,18 @@ p,li,summary,blockquote,figcaption{text-wrap:pretty}
 @media (max-width:768px){header.site .wrap{padding:0 24px}}
 @media (max-width:350px){header.site .wrap{padding:0 16px}}
 .foot-bottom{justify-content:flex-start;gap:12px 40px}
+
+/* ---------- clarify: menu, aviso de reforma e foto ampliada ---------- */
+.menu-btn .fecha,.menu-btn[aria-expanded="true"] .abre{display:none}
+.menu-btn[aria-expanded="true"] .fecha{display:block}
+@media (min-width:900px){nav.main .so-celular{display:none}}
+.aviso-reforma{margin:0;font-size:1rem;color:var(--texto-suave)}
+.topo-cta .aviso-reforma{margin-top:12px}
+.aviso-reforma a{display:inline-block;padding:4px 0;font-weight:600;color:var(--primaria);text-underline-offset:3px}
+.foto-grande{width:min(92vw,800px,calc(100dvh - 150px));max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--cartao);color:var(--texto)}
+.foto-grande::backdrop{background:rgba(10,15,21,.86)}
+.foto-grande img{display:block;width:100%;height:auto}
+.foto-grande div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px}
+.foto-grande p{margin:0;font-size:1rem;line-height:1.4}
+.foto-grande button{flex-shrink:0;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--borda-controle);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+html:has(.foto-grande[open]){overflow:hidden}

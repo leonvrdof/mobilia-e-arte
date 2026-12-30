@@ -154,6 +154,23 @@
     ctrl.hidden = false; estado();
   });
 
+  // ---- Fotos de trabalhos: abrem maiores na própria página ----
+  (function(){
+    var links = document.querySelectorAll('a[data-foto]');
+    if (!links.length || !window.HTMLDialogElement) return;
+    var d = document.createElement('dialog'); d.className = 'foto-grande'; d.setAttribute('aria-labelledby','foto-leg-grande');
+    d.innerHTML = '<img alt=""><div><p id="foto-leg-grande"></p><button type="button">Fechar</button></div>';
+    document.body.appendChild(d);
+    var im = d.querySelector('img');
+    links.forEach(function(a){ a.addEventListener('click', function(e){
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); im.src = a.getAttribute('href');
+      d.querySelector('p').textContent = a.querySelector('.foto-leg').textContent; d.showModal();
+    }); });
+    d.querySelector('button').addEventListener('click', function(){ d.close(); });
+    d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+  })();
+
   // ---- Menu no celular ----
   var menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
   function closeMenu(){ menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.setAttribute('aria-label','Abrir menu'); }
