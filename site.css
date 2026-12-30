@@ -644,3 +644,53 @@ p,li,summary,blockquote,figcaption{text-wrap:pretty}
 .rev header strong{font-size:1rem}
 /* informação que ajuda a decidir não fica em letra miúda */
 .fatos span{font-size:1rem}
+
+/* ---------- layout ---------- */
+/* o que fazemos: conserto em destaque, móveis novos em segundo plano */
+.servicos{grid-template-columns:1fr;gap:16px}
+.serv-lista{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.serv-lista li{display:flex;gap:16px;align-items:flex-start}
+.serv-lista .ic{width:44px;height:44px;border-radius:12px;background:var(--primaria-suave);color:var(--primaria);display:grid;place-items:center}
+.serv-lista strong{display:block;font-family:var(--titulo);font-size:1.125rem;font-weight:600;line-height:1.25}
+.serv-lista span{color:var(--cinza)}
+.serv-lista div span{display:block;margin-top:4px;font-size:1rem;line-height:1.45}
+.serv-maior h3{font-size:clamp(1.375rem,2vw,1.625rem)}
+.serv-maior .go{align-self:flex-start;min-height:44px}
+@media (min-width:700px){
+  .serv-maior{flex-direction:row}
+  .serv-maior .img{flex:0 0 42%;aspect-ratio:auto;position:relative}
+  .serv-maior .img img{position:absolute;inset:0}
+  .serv-maior .body{padding:40px;gap:12px}
+  .serv-menor{flex-direction:row}
+  .serv-menor .img{flex:0 0 240px;aspect-ratio:auto;min-height:168px;position:relative}
+  .serv-menor .img img{position:absolute;inset:0}
+  .serv-menor .body{padding:24px 40px;justify-content:center}
+  .serv-menor .go{margin-top:0}
+}
+/* topo com foto: texto, foto e botão na primeira tela */
+.topo-foto{display:grid;gap:20px}
+.topo-foto > *{min-width:0}
+.topo-txt{gap:16px}
+.topo-foto .lead{margin:0}
+@media (max-width:600px){.topo-cta .btn{width:100%}}
+@media (min-width:900px){
+  .topo-foto{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;gap:28px 64px}
+  .topo-cta{grid-column:1;grid-row:2}
+  .topo-foto .amb-fotos,.topo-foto .comparar{grid-column:2;grid-row:1/3}
+  .topo-foto .comparar{justify-self:end}
+  .topo-foto .comp-area{aspect-ratio:1}
+}
+/* seções que deixavam metade da tela vazia */
+.duas-col{display:grid;gap:48px 64px}
+.faixa-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 48px}
+@media (max-width:600px){.faixa-cta .btn{width:100%}}
+@media (min-width:900px){
+  .duas-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px}
+  .faq-grid .sec-head{align-self:start;margin:0}
+  .faq-grid .faq{max-width:none}
+}
+/* alinhamento do cabeçalho e do rodapé com o texto da página */
+@media (max-width:768px){header.site .wrap{padding:0 24px}}
+@media (max-width:350px){header.site .wrap{padding:0 16px}}
+.foot-bottom{justify-content:flex-start;gap:12px 40px}
