@@ -54,8 +54,10 @@ a:hover{color:var(--primaria-hover)}
 /* contorno do teclado: azul em fundo claro, amarelo em fundo escuro */
 .topbar,.cta-final,footer.site{--foco:var(--trena)}
 h1,h2,h3{font-family:var(--titulo);margin:0;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;color:var(--tinta)}
-h1{font-weight:700;font-size:clamp(2.4rem,5vw,4.2rem)}
-h2{font-weight:700;font-size:clamp(1.9rem,3.4vw,2.75rem)}
+h1{font-weight:700;font-size:clamp(2rem,1.25rem + 2.2vw,3rem)}
+@media (min-width:900px){h1{font-size:clamp(2rem,3.7vw,3rem)}}
+.frase{display:block;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(1.625rem,2.7vw,2.25rem)}
 h3{font-weight:600;font-size:1.25rem;letter-spacing:-.01em}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
@@ -444,8 +446,6 @@ footer.site a:hover{color:#fff;text-decoration:underline}
   .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
   .hero-txt{gap:20px;align-self:center}
   .reforma-hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-  .reforma-hero h1{font-size:clamp(2.4rem,3.8vw,3.6rem)}
-  .hero h1{font-size:clamp(2.4rem,3.6vw,3.4rem)}
 }
 .topbar .tb-txt,.topbar .tb-txt span{display:inline}
 @media (max-width:768px){.topbar .tb-txt .tb-hide{display:none}}
@@ -471,7 +471,6 @@ footer.site a:hover{color:#fff;text-decoration:underline}
   .hero{padding-top:20px}
   .hero-grid{gap:20px}
   .hero-txt{gap:12px}
-  .hero h1,.reforma-hero h1{font-size:2rem}
   .hero .sobretitulo,.reforma-hero .sobretitulo{font-size:.9375rem;line-height:1.4}
   .hero-link{display:none}
   .page-hero{padding:16px 0 56px}
@@ -606,7 +605,7 @@ p,li,summary,blockquote,figcaption{text-wrap:pretty}
 .conserto-topo{padding:32px 0 64px}
 .conserto-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:32px}
 .conserto-cab .btn{flex-shrink:0}
-.conserto-cab h1{font-size:clamp(2.4rem,3.8vw,3.4rem);max-width:15em}
+.conserto-cab h1{max-width:15em}
 .conserto-topo .c-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:start;gap:16px 12px;padding:20px}
 .conserto-topo .c-card .ic{width:40px;height:40px;border-radius:10px}
 .conserto-topo .c-card h2{font-size:1.25rem;line-height:1.2}
@@ -615,7 +614,6 @@ p,li,summary,blockquote,figcaption{text-wrap:pretty}
 @media (max-width:600px){
   .conserto-topo{padding:16px 0 48px}
   .conserto-cab{margin-bottom:24px}
-  .conserto-cab h1{font-size:2rem}
   .conserto-cab .btn{align-self:stretch}
 }
 .antes-depois{gap:24px}
@@ -637,3 +635,12 @@ p,li,summary,blockquote,figcaption{text-wrap:pretty}
 .visite-info .btn{align-self:flex-start;margin-top:8px}
 .sobre > .mapa{align-self:stretch}
 @media (max-width:600px){.visite-info .btn{align-self:stretch}.sobre > .mapa{min-height:280px}}
+
+/* ---------- tipografia ---------- */
+/* título de cartão: mesmo peso e altura de linha em todo o site */
+.c-card h2,.fatos strong,.amb-card-txt strong,.cta-lista strong{font-weight:600;line-height:1.25}
+/* na avaliação, a fala do cliente é o texto principal */
+.rev blockquote{font-size:1.125rem;line-height:1.5}
+.rev header strong{font-size:1rem}
+/* informação que ajuda a decidir não fica em letra miúda */
+.fatos span{font-size:1rem}
