@@ -1,4 +1,12 @@
 {
   "trailingSlash": true,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "mobilia-e-arte.vercel.app" }],
+      "destination": "https://marcenariamobiliaearte.com.br/$1",
+      "permanent": true
+    }
+  ]
 }
