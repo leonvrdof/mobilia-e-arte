@@ -1,4 +1,26 @@
 (function(){
+  // ---- Não contar as visitas de quem cuida do site ----
+  // Abrir uma vez com ?contar=nao no final do endereço. Para voltar a contar: ?contar=sim
+  (function(){
+    var m = /[?&]contar=(nao|sim)(?:&|$)/.exec(location.search), fora = false, ok = true;
+    try {
+      if (m && m[1]==='nao') localStorage.setItem('nao-contar', '1');
+      if (m && m[1]==='sim') localStorage.removeItem('nao-contar');
+      fora = localStorage.getItem('nao-contar') === '1';
+    } catch(e){ ok = false; }
+    if (fora) {
+      window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };
+      window.va('beforeSend', function(){ return null; });
+    }
+    if (!m) return;
+    history.replaceState(null, '', location.pathname + location.hash);
+    var av = document.createElement('p');
+    av.setAttribute('role', 'status');
+    av.style.cssText = 'margin:0;padding:14px 24px;background:#F2B705;color:#10181F;font-weight:600;text-align:center';
+    document.body.insertBefore(av, document.body.firstChild);
+    setTimeout(function(){ av.textContent = !ok ? 'Não deu certo. Este navegador não deixa guardar a escolha.' : fora ? 'Pronto. As visitas deste navegador não são mais contadas.' : 'Pronto. As visitas deste navegador voltaram a ser contadas.'; }, 100);
+  })();
+
   var STAR = function(s){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="#F2B705"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';};
   document.querySelectorAll('[data-stars]').forEach(function(el){ var s=el.getAttribute('data-stars'); el.innerHTML = STAR(s)+STAR(s)+STAR(s)+STAR(s)+STAR(s); });
 
