@@ -49,15 +49,15 @@
   var EXEMPLOS = {
     cozinha: {
       antes:'/img/cozinha-antes.webp', depois:'/img/cozinha-depois.webp',
-      altAntes:'Antes da reforma: cozinha em L com armários bege, aéreo com porta de vidro branca e bancada de granito.',
-      altDepois:'Depois da reforma: a mesma cozinha com portas e gavetas brancas, puxadores de perfil em alumínio, aéreo com vidro escuro e nichos abertos.',
-      leg:'Cozinha: as portas bege viraram brancas, com puxadores de perfil em alumínio, aéreo com vidro escuro e nichos novos.'
+      altAntes:'Antes da reforma: cozinha em L com armários bege, armário de cima com porta de vidro branca e bancada de granito.',
+      altDepois:'Depois da reforma: a mesma cozinha com portas e gavetas brancas, puxadores de alumínio, armário de cima com vidro escuro e nichos abertos.',
+      leg:'Cozinha: as portas bege viraram brancas, com puxadores de alumínio, armário de cima com vidro escuro e nichos novos.'
     },
     armario: {
       antes:'/img/reforma-antes.webp', depois:'/img/reforma-depois.webp',
       altAntes:'Antes da reforma: armário de quarto de madeira escura com portas almofadadas e prateleiras abertas.',
       altDepois:'Depois da reforma: armário branco com portas lisas, puxadores metálicos e nicho com duas prateleiras.',
-      leg:'Armário de quarto: a madeira escura com portas almofadadas virou branco, com portas lisas, puxadores novos e um nicho com prateleiras.'
+      leg:'O armário de madeira escura ficou branco, com portas lisas, puxadores novos e um nicho com prateleiras.'
     }
   };
   document.querySelectorAll('[data-comparar]').forEach(function(fig){
@@ -196,6 +196,9 @@
     if (a.getAttribute('data-nav') === PAGINA) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
   menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  // ano do rodapé sempre atual
+  document.querySelectorAll('[data-ano]').forEach(function(e){ e.textContent = new Date().getFullYear(); });
 
   document.getElementById('topo').addEventListener('click', function(){ window.scrollTo(0,0); document.querySelector('.logo').focus(); });
 
